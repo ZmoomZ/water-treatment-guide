@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#161c22">
+  <meta name="description" content="Интерактивная экспозиция техпомещения частного дома. Водоподготовка в 3D, панораме и схеме.">
+  <title>Водоподготовка · Интерактивный обзор</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161c22'/%3E%3Cpath d='M16 5c4 6 8 10 8 15a8 8 0 0 1-16 0c0-5 4-9 8-15Z' fill='%23f2b087'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./vendor/pannellum.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./vendor/pannellum.js"></script>
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead">
+      <a class="brand" href="./" aria-label="Водоподготовка, главная">
+        <svg viewBox="0 0 30 30" aria-hidden="true"><path d="M15 4c3.4 5 7.3 8.3 7.3 12.5a7.3 7.3 0 0 1-14.6 0C7.7 12.3 11.6 9 15 4Z"/><path d="M11 17c0 2.4 1.8 4 4 4"/></svg>
+        Инженерия дома
+      </a>
+      <a class="skip-to" href="#equipment">К списку оборудования</a>
+    </header>
+
+    <header class="intro">
+      <h1>Водоподготовка</h1>
+      <p>Техпомещение частного дома. Выберите точку, чтобы узнать, как оборудование связано с подачей, очисткой и нагревом воды.</p>
+    </header>
+
+    <div class="explore" id="explore">
+      <section class="view-card" aria-label="Просмотр техпомещения">
+        <div class="view-header">
+          <div class="mode-picker" role="tablist" aria-label="Режим просмотра">
+            <button type="button" class="mode" id="tab-model" role="tab" aria-controls="viewer" data-mode="model" aria-selected="true">3D-модель</button>
+            <button type="button" class="mode" id="tab-pano" role="tab" aria-controls="viewer" data-mode="pano" aria-selected="false" tabindex="-1">Панорама 360°</button>
+            <button type="button" class="mode" id="tab-photo" role="tab" aria-controls="viewer" data-mode="photo" aria-selected="false" tabindex="-1">Лёгкая схема</button>
+          </div>
+          <button type="button" class="reset" id="reset" aria-label="Вернуть исходный ракурс" title="Вернуть исходный ракурс">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 9A8 8 0 1 1 5 16m-.4-7V4m0 5H10"/></svg>
+          </button>
+        </div>
+
+        <div id="viewer" class="viewer" role="tabpanel" aria-labelledby="tab-model">
+          <div class="photo-view" id="photo"><img id="photo-image" src="./assets/overview.jpg" alt="Разрез техпомещения с двумя синими колоннами и бойлером" width="1650" height="1238"><div class="photo-markers" id="photo-markers"></div></div>
+          <div id="model" class="view-layer" hidden></div>
+          <div id="pano" class="view-layer" hidden aria-label="Интерактивная панорама техпомещения"></div>
+          <p class="viewer-status" id="viewer-status" role="status" hidden></p>
+        </div>
+        <div class="view-footer">
+          <span id="mode-help">Перетаскивайте, чтобы вращать. Прокрутка — масштаб.</span>
+          <div class="view-actions">
+            <label id="angle-picker" hidden><span>Ракурс</span><select id="angle" aria-label="Ракурс лёгкой схемы">
+              <option value="overview">Общий</option><option value="front">Спереди</option><option value="side">Сбоку</option>
+            </select></label>
+            <button class="points-toggle" id="points-toggle" type="button" aria-pressed="true"><span class="indicator"></span>Точки</button>
+          </div>
+        </div>
+      </section>
+
+      <aside class="info-card" aria-labelledby="item-title">
+        <div class="info-content" aria-live="polite">
+          <div class="item-meta"><span id="item-number" class="item-number">03</span><span id="item-category">Очистка</span></div>
+          <h2 id="item-title">Механический предфильтр</h2>
+          <p id="item-model" class="item-model">Гейзер Тайфун 10 BB</p>
+          <p id="item-description">Задерживает взвешенные частицы на входе и защищает клапаны и загрузку следующих ступеней.</p>
+          <p id="item-note" class="item-note">Колба снимается вниз. В этой компоновке под ней оставлено место для обслуживания.</p>
+        </div>
+        <nav class="step-controls" aria-label="Перелистывание элементов">
+          <button id="prev" type="button">Предыдущий</button>
+          <span id="item-count"></span>
+          <button id="next" type="button">Следующий</button>
+        </nav>
+      </aside>
+    </div>
+
+    <section class="equipment" id="equipment" aria-labelledby="equipment-title">
+      <div class="equipment-heading"><h2 id="equipment-title">Оборудование и узлы</h2><p>Нажмите на элемент, чтобы открыть его описание.</p></div>
+      <div id="catalog" class="catalog"></div>
+    </section>
+    <footer class="footer"><p>Визуальная модель компоновки. Для монтажа требуется проект с привязкой к помещению и паспортам оборудования.</p></footer>
+    <noscript><p>Для интерактивных точек включите JavaScript. <a href="./assets/overview.jpg">Открыть общий вид</a></p></noscript>
+  </main>
+</body>
+</html>
