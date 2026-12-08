@@ -44,6 +44,21 @@
           <div class="photo-view" id="photo"><img id="photo-image" src="./assets/overview.jpg" alt="Разрез техпомещения с двумя синими колоннами и бойлером" width="1650" height="1238"><div class="photo-markers" id="photo-markers"></div></div>
           <div id="model" class="view-layer" hidden></div>
           <div id="pano" class="view-layer" hidden aria-label="Интерактивная панорама техпомещения"></div>
+          <aside class="info-card" id="item-popup" role="dialog" aria-labelledby="item-title" hidden>
+            <button type="button" class="popup-close" id="close-popup" aria-label="Закрыть карточку" title="Закрыть карточку"><span aria-hidden="true">×</span></button>
+        <div class="info-content" aria-live="polite">
+          <div class="item-meta"><span id="item-number" class="item-number">03</span><span id="item-category">Очистка</span></div>
+          <h2 id="item-title">Механический предфильтр</h2>
+          <p id="item-model" class="item-model">Гейзер Тайфун 10 BB</p>
+          <p id="item-description">Задерживает взвешенные частицы на входе и защищает клапаны и загрузку следующих ступеней.</p>
+          <p id="item-note" class="item-note">Колба снимается вниз. В этой компоновке под ней оставлено место для обслуживания.</p>
+        </div>
+        <nav class="step-controls" aria-label="Перелистывание элементов">
+          <button id="prev" type="button">Предыдущий</button>
+          <span id="item-count"></span>
+          <button id="next" type="button">Следующий</button>
+        </nav>
+          </aside>
           <p class="viewer-status" id="viewer-status" role="status" hidden></p>
         </div>
         <div class="view-footer">
@@ -57,24 +72,11 @@
         </div>
       </section>
 
-      <aside class="info-card" aria-labelledby="item-title">
-        <div class="info-content" aria-live="polite">
-          <div class="item-meta"><span id="item-number" class="item-number">03</span><span id="item-category">Очистка</span></div>
-          <h2 id="item-title">Механический предфильтр</h2>
-          <p id="item-model" class="item-model">Гейзер Тайфун 10 BB</p>
-          <p id="item-description">Задерживает взвешенные частицы на входе и защищает клапаны и загрузку следующих ступеней.</p>
-          <p id="item-note" class="item-note">Колба снимается вниз. В этой компоновке под ней оставлено место для обслуживания.</p>
-        </div>
-        <nav class="step-controls" aria-label="Перелистывание элементов">
-          <button id="prev" type="button">Предыдущий</button>
-          <span id="item-count"></span>
-          <button id="next" type="button">Следующий</button>
-        </nav>
-      </aside>
+
     </div>
 
     <section class="equipment" id="equipment" aria-labelledby="equipment-title">
-      <div class="equipment-heading"><h2 id="equipment-title">Оборудование и узлы</h2><p>Нажмите на элемент, чтобы открыть его описание.</p></div>
+      <div class="equipment-heading"><h2 id="equipment-title">Оборудование и узлы</h2><p>Выберите элемент, чтобы открыть карточку в окне просмотра.</p></div>
       <div id="catalog" class="catalog"></div>
     </section>
     <footer class="footer"><p>Визуальная модель компоновки. Для монтажа требуется проект с привязкой к помещению и паспортам оборудования.</p></footer>

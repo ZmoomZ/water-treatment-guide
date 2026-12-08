@@ -20,6 +20,8 @@ const equipment = [
 const byId = document.getElementById.bind(document);
 const viewer = byId('viewer');
 const status = byId('viewer-status');
+const popup = byId('item-popup');
+const closePopupButton = byId('close-popup');
 const tabs = Array.from(document.querySelectorAll('[data-mode]'));
 const layers = { model: byId('model'), pano: byId('pano'), photo: byId('photo') };
 const help = {
@@ -44,6 +46,7 @@ let panoLoaded = false;
 let panoFailed = false;
 let changeId = 0;
 let hiddenPoints = false;
+let popupTrigger;
 
 function decodeURIComponentSafe(value) {
   try { return decodeURIComponent(value); } catch { return ''; }
@@ -64,12 +67,35 @@ function makePin(item) {
   pin.addEventListener('click', (event) => {
     event.stopPropagation();
     showItem(equipment.indexOf(item));
-    if (matchMedia('(max-width: 700px)').matches) {
-      byId('item-title').scrollIntoView({ block: 'nearest', behavior: 'instant' });
-    }
+    openPopup(pin, event.detail === 0);
   });
   return pin;
 }
+function openPopup(trigger, keyboard = false) {
+  popupTrigger = trigger;
+  const nearViewer = viewer.contains(trigger);
+  const marker = nearViewer ? trigger.getBoundingClientRect() : null;
+  const bounds = viewer.getBoundingClientRect();
+  popup.dataset.side = marker && marker.left + marker.width / 2 > bounds.left + bounds.width / 2 ? 'left' : 'right';
+  popup.hidden = false;
+  if (keyboard) closePopupButton.focus({ preventScroll: true });
+}
+
+function closePopup(restoreFocus = false) {
+  if (popup.hidden) return;
+  popup.hidden = true;
+  if (restoreFocus && popupTrigger?.getClientRects().length) popupTrigger.focus({ preventScroll: true });
+  popupTrigger = undefined;
+}
+
+closePopupButton.addEventListener('click', () => closePopup(true));
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && !popup.hidden) {
+    closePopup(true);
+    event.stopPropagation();
+  }
+});
+
 function showItem(index, focusView = false) {
   selected = (index + equipment.length) % equipment.length;
   const item = equipment[selected];
@@ -109,9 +135,10 @@ function createCatalog() {
     button.type = 'button';
     button.dataset.item = item.id;
     button.append(number, document.createTextNode(item.title));
-    button.addEventListener('click', () => {
+    button.addEventListener('click', (event) => {
       showItem(index, true);
       byId('explore').scrollIntoView({ block: 'start', behavior: 'instant' });
+      openPopup(button, event.detail === 0);
     });
     catalog.append(button);
   }
@@ -225,6 +252,7 @@ function fallback(label) {
 function setMode(next, updateHash = true) {
   if (next === 'model' && modelFailed) { fallback('3D-модель'); return; }
   if (next === 'pano' && panoFailed) { fallback('Панорама'); return; }
+  if (mode !== next) closePopup();
   const current = ++changeId;
   mode = next;
   for (const button of tabs) {

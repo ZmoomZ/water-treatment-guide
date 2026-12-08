@@ -96,3 +96,57 @@ model-viewer { width: 100%; height: 100%; display: block; background: radial-gra
 #angle { color: var(--text); font: inherit; padding: 3px 6px; background: var(--inner); border: 1px solid var(--border); border-radius: 6px; }
 #angle:focus-visible { outline: 2px solid #fff4e7; outline-offset: 3px; }
 @media (max-width: 540px) { #angle-picker span { display: none; } }
+
+.explore { display: block; }
+.viewer { height: clamp(350px, 54vw, 710px); }
+.photo-view { width: min(100%, calc(clamp(350px, 54vw, 710px) * 4 / 3)); }
+.info-card {
+  position: absolute;
+  z-index: 6;
+  inset: auto 16px 16px auto;
+  width: min(330px, calc(100% - 32px));
+  min-height: 0;
+  max-height: calc(100% - 32px);
+  display: flex;
+  box-shadow: 0 12px 40px #0e1219a8;
+  background: #222c35f7;
+  border-color: #586671;
+}
+.info-card[data-side="left"] { left: 16px; right: auto; }
+.info-content { overflow: auto; padding: 18px 22px 13px; }
+.info-content h2 { font-size: clamp(1.22rem, 2vw, 1.65rem); padding-right: 17px; }
+.item-meta { margin-bottom: 12px; }
+.item-number { width: 30px; height: 30px; }
+#item-description { margin-top: 12px; }
+.item-note { margin-top: 11px; padding-top: 10px; }
+.item-model { margin-top: 5px; }
+.step-controls { padding-block: 4px; flex: none; }
+.popup-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: grid;
+  place-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid #52616c;
+  border-radius: 8px;
+  background: #151d25;
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1;
+  z-index: 1;
+}
+.popup-close:hover { background: #36434e; }
+@media (max-width: 700px) {
+  .viewer { height: clamp(370px, 67vw, 475px); }
+  .photo-view { width: min(100%, calc(clamp(370px, 67vw, 475px) * 4 / 3)); }
+  .info-card, .info-card[data-side="left"] { inset: auto 8px 8px; width: auto; max-height: min(67%, 285px); }
+  .info-content { padding: 11px 15px 10px; }
+  .item-meta { margin-bottom: 6px; }
+  .item-number { width: 25px; height: 25px; }
+  #item-description, .item-note { font-size: .88rem; margin-top: 8px; }
+  .item-note { padding-top: 7px; }
+  .step-controls button { padding-block: 4px; }
+}
