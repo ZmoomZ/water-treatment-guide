@@ -39,7 +39,7 @@ h1 { font-size: clamp(2.4rem, 5.2vw, 5.2rem); line-height: 1.02; letter-spacing:
 .photo-view img { width: 100%; height: 100%; display: block; object-fit: fill; }
 .photo-markers, .view-layer { position: absolute; inset: 0; }
 model-viewer { width: 100%; height: 100%; display: block; background: radial-gradient(ellipse at 42% 45%, #374552, #1a2129 76%); --poster-color: transparent; }
-#pano { background: #242d35 url("./assets/detail.jpg") center / cover no-repeat; }
+#pano { background: #242d35 url("./assets/detail.jpg?v=materials-2") center / cover no-repeat; }
 .viewer-status { position: absolute; bottom: 13px; left: 13px; right: 13px; width: fit-content; max-width: calc(100% - 26px); margin-inline: auto; padding: 8px 12px; border-radius: 9px; background: #17212bf2; color: var(--text); font-size: .875rem; text-align: center; pointer-events: none; }
 .pin { display: grid; place-content: center; width: 30px; height: 30px; padding: 0; background: #202b34; color: #fff8f1; font-weight: 680; font-size: .75rem; line-height: 1; border-radius: 50%; border: 1.5px solid #f2b087; box-shadow: 0 2px 6px #10141aba; user-select: none; }
 .pin:hover, .pin.active { background: var(--accent); color: var(--accent-ink); }

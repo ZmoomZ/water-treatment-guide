@@ -8,9 +8,9 @@
   <title>Водоподготовка · Интерактивный обзор</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23161c22'/%3E%3Cpath d='M16 5c4 6 8 10 8 15a8 8 0 0 1-16 0c0-5 4-9 8-15Z' fill='%23f2b087'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/pannellum.css">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=materials-2">
   <script defer src="./vendor/pannellum.js"></script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=materials-2"></script>
 </head>
 <body>
   <main class="shell">
@@ -41,7 +41,7 @@
         </div>
 
         <div id="viewer" class="viewer" role="tabpanel" aria-labelledby="tab-model">
-          <div class="photo-view" id="photo"><img id="photo-image" src="./assets/overview.jpg" alt="Разрез техпомещения с двумя синими колоннами и бойлером" width="1650" height="1238"><div class="photo-markers" id="photo-markers"></div></div>
+          <div class="photo-view" id="photo"><img id="photo-image" src="./assets/overview.jpg?v=materials-2" alt="Разрез техпомещения с двумя синими колоннами и бойлером" width="1650" height="1238"><div class="photo-markers" id="photo-markers"></div></div>
           <div id="model" class="view-layer" hidden></div>
           <div id="pano" class="view-layer" hidden aria-label="Интерактивная панорама техпомещения"></div>
           <aside class="info-card" id="item-popup" role="dialog" aria-labelledby="item-title" hidden>
@@ -80,7 +80,7 @@
       <div id="catalog" class="catalog"></div>
     </section>
     <footer class="footer"><p>Визуальная модель компоновки. Для монтажа требуется проект с привязкой к помещению и паспортам оборудования.</p></footer>
-    <noscript><p>Для интерактивных точек включите JavaScript. <a href="./assets/overview.jpg">Открыть общий вид</a></p></noscript>
+    <noscript><p>Для интерактивных точек включите JavaScript. <a href="./assets/overview.jpg?v=materials-2">Открыть общий вид</a></p></noscript>
   </main>
 </body>
 </html>

@@ -158,7 +158,7 @@ function locatePhotoPins(angle) {
 let angleRequest = 0;
 async function switchAngle(angle) {
   const request = ++angleRequest;
-  const source = `./assets/${angle}.jpg`;
+  const source = `./assets/${angle}.jpg?v=materials-2`;
   const image = new Image();
   image.src = source;
   try {
@@ -174,6 +174,8 @@ async function createModel(current) {
   try {
     await import('./vendor/model-viewer.min.js');
     if (current !== changeId || model) return;
+    const viewerClass = customElements.get('model-viewer');
+    viewerClass.meshoptDecoderLocation = new URL('./vendor/meshopt_decoder.js', import.meta.url).href;
     model = document.createElement('model-viewer');
     model.setAttribute('alt', 'Трёхмерная модель техпомещения частного дома');
     model.setAttribute('camera-controls', '');
@@ -189,7 +191,7 @@ async function createModel(current) {
     model.setAttribute('shadow-intensity', '.55');
     model.setAttribute('tone-mapping', 'neutral');
     model.setAttribute('exposure', '1');
-    model.setAttribute('poster', './assets/overview.jpg');
+    model.setAttribute('poster', './assets/overview.jpg?v=materials-2');
     for (const item of equipment) {
       const pin = makePin(item);
       pin.slot = `hotspot-${item.id}`;
@@ -205,7 +207,7 @@ async function createModel(current) {
       if (mode === 'model') fallback('3D-модель');
     });
     layers.model.append(model);
-    model.setAttribute('src', './assets/room.glb');
+    model.setAttribute('src', './assets/room.glb?v=materials-2');
   } catch {
     modelFailed = true;
     if (mode === 'model') fallback('3D-модель');
@@ -216,7 +218,7 @@ function createPanorama() {
     if (!window.pannellum?.viewer) throw new Error('Panorama library unavailable');
     pano = window.pannellum.viewer('pano', {
       type: 'equirectangular',
-      panorama: './assets/panorama.jpg',
+      panorama: './assets/panorama.jpg?v=materials-2',
       ...initialPanorama,
       autoLoad: true,
       showFullscreenCtrl: false,
